@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gpt-researcher-automatio"
+version = "1.0.0"
+description = "Automatio web search and page reading for GPT Researcher"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Automatio", email = "support@automatio.ai" }]
+keywords = ["gpt-researcher", "retriever", "web search", "automatio"]
+dependencies = ["gpt-researcher>=0.16.1", "requests"]
+
+[project.urls]
+Homepage = "https://automatio.ai"
+Repository = "https://github.com/automatio-co/gpt-researcher-automatio"
+Issues = "https://github.com/automatio-co/gpt-researcher-automatio/issues"
+
+[project.entry-points."gpt_researcher.retrievers"]
+automatio = "gpt_researcher_automatio:AutomatioSearch"
+
+[project.entry-points."gpt_researcher.scrapers"]
+automatio = "gpt_researcher_automatio:AutomatioScraper"
